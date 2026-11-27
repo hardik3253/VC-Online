@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-18 07:15+0000\n"
+"POT-Creation-Date: 2026-11-26 09:46+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -158,7 +158,7 @@ msgstr ""
 msgid "Bundle Benefits"
 msgstr ""
 
-#: classes/AddonsTrait.php:28, classes/AddonsTrait.php:151, includes/addons/BundleBenefits.php:81, includes/addons/BundleCategories.php:63, includes/addons/CourseBenefits.php:72, includes/addons/CourseCarousel.php:49, includes/addons/CourseCategories.php:63, includes/addons/CourseContent.php:168, includes/addons/CourseDuration.php:52, includes/addons/CourseLastUpdate.php:50, includes/addons/CourseLevel.php:51, includes/addons/CourseList.php:42, includes/addons/CourseMaterials.php:50, includes/addons/CourseRating.php:38, includes/addons/CourseRequirements.php:50, includes/addons/CourseTargetAudience.php:50, includes/addons/CourseTotalEnrolled.php:53
+#: classes/AddonsTrait.php:28, classes/AddonsTrait.php:151, includes/addons/BundleBenefits.php:81, includes/addons/BundleCategories.php:63, includes/addons/CourseBenefits.php:72, includes/addons/CourseCarousel.php:49, includes/addons/CourseCategories.php:63, includes/addons/CourseContent.php:168, includes/addons/CourseDuration.php:52, includes/addons/CourseLastUpdate.php:50, includes/addons/CourseLevel.php:51, includes/addons/CourseList.php:42, includes/addons/CourseList.php:505, includes/addons/CourseMaterials.php:50, includes/addons/CourseRating.php:38, includes/addons/CourseRequirements.php:50, includes/addons/CourseTargetAudience.php:50, includes/addons/CourseTotalEnrolled.php:53
 msgid "Layout"
 msgstr ""
 
@@ -214,6 +214,10 @@ msgstr ""
 msgid "Activate Tutor LMS"
 msgstr ""
 
+#: classes/Installer.php:134, classes/Installer.php:174, classes/ManageDependency.php:34
+msgid "Tutor LMS Elementor Addons"
+msgstr ""
+
 #: classes/Installer.php:137, classes/Installer.php:177
 msgid "Thanks for using Tutor LMS Elementor Addons"
 msgstr ""
@@ -242,7 +246,7 @@ msgstr ""
 msgid "Learn more about Elementor"
 msgstr ""
 
-#: classes/Installer.php:198, classes/Installer.php:266
+#: classes/Installer.php:198, classes/Installer.php:270
 msgid "You are not allowed to perform this action"
 msgstr ""
 
@@ -250,16 +254,25 @@ msgstr ""
 msgid "Nonce not matched. Action failed!"
 msgstr ""
 
-#: classes/Installer.php:249
+#: classes/Installer.php:253
 msgid "Unknown Plugin"
 msgstr ""
 
-#: classes/Installer.php:267
+#: classes/Installer.php:244
+msgid "Installing Plugin: %s"
+msgstr ""
+
+#: classes/Installer.php:271
 msgid "Permission Denied"
 msgstr ""
 
 #: classes/ManageDependency.php:38
 msgid "WARNING: YOU NEED TO INSTALL THE REQUIRED TUTOR LMS VERSION"
+msgstr ""
+
+#. translators: %s: required Tutor LMS version.
+#: classes/ManageDependency.php:43
+msgid "It seems you have installed the wrong version of Tutor LMS. For a smoother Tutor LMS experience, you need to install at least version %s."
 msgstr ""
 
 #: classes/ManageDependency.php:49
@@ -286,7 +299,7 @@ msgstr ""
 msgid "Instructors"
 msgstr ""
 
-#: includes/addons/BundleAuthor.php:47, includes/addons/BundleBenefits.php:73, includes/addons/CourseAbout.php:44, includes/addons/CourseBenefits.php:64, includes/addons/CourseContent.php:109, includes/addons/CourseContent.php:161, includes/addons/CourseContent.php:243, includes/addons/CourseContent.php:265, includes/addons/CourseCurriculum.php:108, includes/addons/CourseDescription.php:36, includes/addons/CourseInstructors.php:77, includes/addons/CourseMaterials.php:42, includes/addons/CoursePurchase.php:120, includes/addons/CourseRequirements.php:42, includes/addons/CourseReviews.php:55, includes/addons/CourseStatus.php:54, includes/addons/CourseTags.php:41, includes/addons/CourseTargetAudience.php:42
+#: includes/addons/BundleAuthor.php:47, includes/addons/BundleBenefits.php:73, includes/addons/CourseAbout.php:44, includes/addons/CourseBenefits.php:64, includes/addons/CourseContent.php:109, includes/addons/CourseContent.php:161, includes/addons/CourseContent.php:243, includes/addons/CourseContent.php:265, includes/addons/CourseCurriculum.php:108, includes/addons/CourseDescription.php:36, includes/addons/CourseInstructors.php:77, includes/addons/CourseMaterials.php:42, includes/addons/CoursePurchase.php:120, includes/addons/CourseRequirements.php:42, includes/addons/CourseReviews.php:55, includes/addons/CourseSocialShare.php:106, includes/addons/CourseSocialShare.php:116, includes/addons/CourseStatus.php:54, includes/addons/CourseTags.php:41, includes/addons/CourseTargetAudience.php:42
 msgid "Type your title here"
 msgstr ""
 
@@ -298,7 +311,7 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: includes/addons/BundleAuthor.php:59, includes/addons/BundleAuthor.php:71, includes/addons/CourseAuthor.php:45, includes/addons/CourseAuthor.php:57, includes/addons/CourseCarousel.php:106, includes/addons/CourseCarousel.php:174, includes/addons/CourseCarousel.php:187, includes/addons/CourseCarousel.php:198, includes/addons/CourseCarousel.php:210, includes/addons/CourseCarousel.php:222, includes/addons/CourseCarousel.php:234, includes/addons/CourseCarousel.php:246, includes/addons/CourseCarousel.php:391, includes/addons/CourseCarousel.php:403, includes/addons/CourseInstructors.php:89, includes/addons/CourseInstructors.php:101, includes/addons/CourseInstructors.php:113, includes/addons/CourseList.php:108, includes/addons/CourseList.php:188, includes/addons/CourseList.php:200, includes/addons/CourseList.php:212, includes/addons/CourseList.php:224, includes/addons/CourseList.php:238, includes/addons/CourseList.php:249, includes/addons/CourseList.php:264, includes/addons/CourseList.php:276, includes/addons/CoursePurchase.php:132, includes/addons/CourseSocialShare.php:57, includes/addons/CourseSocialShare.php:147, includes/addons/CourseStatus.php:66, includes/addons/CourseWishlist.php:67, includes/addons/CourseWishlist.php:80
+#: includes/addons/BundleAuthor.php:59, includes/addons/BundleAuthor.php:71, includes/addons/CourseAuthor.php:45, includes/addons/CourseAuthor.php:57, includes/addons/CourseCarousel.php:106, includes/addons/CourseCarousel.php:130, includes/addons/CourseCarousel.php:174, includes/addons/CourseCarousel.php:187, includes/addons/CourseCarousel.php:198, includes/addons/CourseCarousel.php:210, includes/addons/CourseCarousel.php:222, includes/addons/CourseCarousel.php:234, includes/addons/CourseCarousel.php:246, includes/addons/CourseCarousel.php:391, includes/addons/CourseCarousel.php:403, includes/addons/CourseInstructors.php:89, includes/addons/CourseInstructors.php:101, includes/addons/CourseInstructors.php:113, includes/addons/CourseList.php:108, includes/addons/CourseList.php:144, includes/addons/CourseList.php:188, includes/addons/CourseList.php:200, includes/addons/CourseList.php:212, includes/addons/CourseList.php:224, includes/addons/CourseList.php:238, includes/addons/CourseList.php:249, includes/addons/CourseList.php:264, includes/addons/CourseList.php:276, includes/addons/CoursePurchase.php:132, includes/addons/CourseSocialShare.php:57, includes/addons/CourseSocialShare.php:147, includes/addons/CourseStatus.php:66, includes/addons/CourseWishlist.php:67, includes/addons/CourseWishlist.php:80
 msgid "Hide"
 msgstr ""
 
@@ -350,7 +363,7 @@ msgstr ""
 msgid "Bundle Benefit List"
 msgstr ""
 
-#: includes/addons/BundleBenefits.php:183, includes/addons/CourseBenefits.php:201, includes/addons/CourseCarousel.php:2142, includes/addons/CourseContent.php:434, includes/addons/CourseList.php:1912, includes/addons/CourseMaterials.php:175, includes/addons/CourseRequirements.php:175, includes/addons/CourseTargetAudience.php:178, includes/addons/CourseWishlist.php:128
+#: includes/addons/BundleBenefits.php:183, includes/addons/CourseBenefits.php:201, includes/addons/CourseCarousel.php:139, includes/addons/CourseCarousel.php:2142, includes/addons/CourseContent.php:434, includes/addons/CourseList.php:153, includes/addons/CourseList.php:1912, includes/addons/CourseMaterials.php:175, includes/addons/CourseRequirements.php:175, includes/addons/CourseTargetAudience.php:178, includes/addons/CourseWishlist.php:128
 msgid "Space Between"
 msgstr ""
 
@@ -358,7 +371,7 @@ msgstr ""
 msgid "Border"
 msgstr ""
 
-#: includes/addons/BundleBenefits.php:210, includes/addons/BundleOverview.php:217, includes/addons/BundleThumbnail.php:90, includes/addons/BundleThumbnail.php:147, includes/addons/CourseAuthor.php:149, includes/addons/CourseBenefits.php:228, includes/addons/CourseCarousel.php:592, includes/addons/CourseCarousel.php:612, includes/addons/CourseCarousel.php:631, includes/addons/CourseCarousel.php:709, includes/addons/CourseCarousel.php:729, includes/addons/CourseCarousel.php:748, includes/addons/CourseCarousel.php:1182, includes/addons/CourseCarousel.php:1693, includes/addons/CourseContent.php:461, includes/addons/CourseContent.php:718, includes/addons/CourseContent.php:790, includes/addons/CourseContent.php:853, includes/addons/CourseContent.php:1449, includes/addons/CourseCurriculum.php:272, includes/addons/CourseCurriculum.php:344, includes/addons/CourseCurriculum.php:407, includes/addons/CourseEnrolmentBox.php:295, includes/addons/CourseEnrolmentBox.php:377, includes/addons/CourseEnrolmentBox.php:467, includes/addons/CourseEnrolmentBox.php:550, includes/addons/CourseEnrolmentBox.php:639, includes/addons/CourseEnrolmentBox.php:722, includes/addons/CourseEnrolmentBox.php:811, includes/addons/CourseEnrolmentBox.php:894, includes/addons/CourseEnrolmentBox.php:1027, includes/addons/CourseInstructors.php:224, includes/addons/CourseList.php:694, includes/addons/CourseList.php:713, includes/addons/CourseList.php:733, includes/addons/CourseList.php:812, includes/addons/CourseList.php:831, includes/addons/CourseList.php:850, includes/addons/CourseList.php:1400, includes/addons/CourseList.php:1888, includes/addons/CourseList.php:2141, includes/addons/CourseMaterials.php:202, includes/addons/CoursePurchase.php:393, includes/addons/CoursePurchase.php:602, includes/addons/CoursePurchase.php:684, includes/addons/CoursePurchase.php:774, includes/addons/CoursePurchase.php:857, includes/addons/CoursePurchase.php:946, includes/addons/CoursePurchase.php:1029, includes/addons/CoursePurchase.php:1118, includes/addons/CoursePurchase.php:1201, includes/addons/CoursePurchase.php:1291, includes/addons/CoursePurchase.php:1374, includes/addons/CoursePurchase.php:1464, includes/addons/CoursePurchase.php:1547, includes/addons/CoursePurchase.php:1692, includes/addons/CourseRequirements.php:202, includes/addons/CourseReviews.php:353, includes/addons/CourseSocialShare.php:362, includes/addons/CourseSocialShare.php:541, includes/addons/CourseStatus.php:185, includes/addons/CourseTags.php:190, includes/addons/CourseTags.php:293, includes/addons/CourseTargetAudience.php:205, includes/addons/CourseThumbnail.php:74, includes/addons/CourseThumbnail.php:131
+#: includes/addons/BundleBenefits.php:210, includes/addons/BundleOverview.php:217, includes/addons/BundleThumbnail.php:90, includes/addons/BundleThumbnail.php:147, includes/addons/CourseAuthor.php:149, includes/addons/CourseBenefits.php:228, includes/addons/CourseCarousel.php:592, includes/addons/CourseCarousel.php:612, includes/addons/CourseCarousel.php:631, includes/addons/CourseCarousel.php:709, includes/addons/CourseCarousel.php:729, includes/addons/CourseCarousel.php:748, includes/addons/CourseCarousel.php:1084, includes/addons/CourseCarousel.php:1182, includes/addons/CourseCarousel.php:1693, includes/addons/CourseContent.php:461, includes/addons/CourseContent.php:718, includes/addons/CourseContent.php:790, includes/addons/CourseContent.php:853, includes/addons/CourseContent.php:1449, includes/addons/CourseCurriculum.php:272, includes/addons/CourseCurriculum.php:344, includes/addons/CourseCurriculum.php:407, includes/addons/CourseEnrolmentBox.php:295, includes/addons/CourseEnrolmentBox.php:377, includes/addons/CourseEnrolmentBox.php:467, includes/addons/CourseEnrolmentBox.php:550, includes/addons/CourseEnrolmentBox.php:639, includes/addons/CourseEnrolmentBox.php:722, includes/addons/CourseEnrolmentBox.php:811, includes/addons/CourseEnrolmentBox.php:894, includes/addons/CourseEnrolmentBox.php:1027, includes/addons/CourseInstructors.php:224, includes/addons/CourseList.php:694, includes/addons/CourseList.php:713, includes/addons/CourseList.php:733, includes/addons/CourseList.php:812, includes/addons/CourseList.php:831, includes/addons/CourseList.php:850, includes/addons/CourseList.php:1254, includes/addons/CourseList.php:1400, includes/addons/CourseList.php:1888, includes/addons/CourseList.php:2141, includes/addons/CourseMaterials.php:202, includes/addons/CoursePurchase.php:393, includes/addons/CoursePurchase.php:602, includes/addons/CoursePurchase.php:684, includes/addons/CoursePurchase.php:774, includes/addons/CoursePurchase.php:857, includes/addons/CoursePurchase.php:946, includes/addons/CoursePurchase.php:1029, includes/addons/CoursePurchase.php:1118, includes/addons/CoursePurchase.php:1201, includes/addons/CoursePurchase.php:1291, includes/addons/CoursePurchase.php:1374, includes/addons/CoursePurchase.php:1464, includes/addons/CoursePurchase.php:1547, includes/addons/CoursePurchase.php:1692, includes/addons/CourseRequirements.php:202, includes/addons/CourseReviews.php:353, includes/addons/CourseSocialShare.php:362, includes/addons/CourseSocialShare.php:541, includes/addons/CourseStatus.php:185, includes/addons/CourseTags.php:190, includes/addons/CourseTags.php:293, includes/addons/CourseTargetAudience.php:205, includes/addons/CourseThumbnail.php:74, includes/addons/CourseThumbnail.php:131
 msgid "Border Radius"
 msgstr ""
 
@@ -390,7 +403,7 @@ msgstr ""
 msgid "Please add Bundle Benefits from Tutor course builder"
 msgstr ""
 
-#: includes/addons/BundleCategories.php:54, includes/addons/BundleOverview.php:36, includes/addons/BundleTags.php:35, includes/addons/BundleTitle.php:35, includes/addons/CourseAuthor.php:35, includes/addons/CourseCategories.php:54, includes/addons/CourseDuration.php:33, includes/addons/CourseLastUpdate.php:30, includes/addons/CourseLevel.php:31, includes/addons/CourseMaterials.php:32, includes/addons/CourseRating.php:32, includes/addons/CourseRequirements.php:32, includes/addons/CourseTargetAudience.php:32, includes/addons/CourseTitle.php:58, includes/addons/CourseTotalEnrolled.php:33, includes/addons/CourseWishlist.php:58
+#: includes/addons/BundleCategories.php:54, includes/addons/BundleOverview.php:36, includes/addons/BundleTags.php:35, includes/addons/BundleTitle.php:35, includes/addons/CourseAbout.php:33, includes/addons/CourseAuthor.php:35, includes/addons/CourseCategories.php:54, includes/addons/CourseDescription.php:25, includes/addons/CourseDuration.php:33, includes/addons/CourseLastUpdate.php:30, includes/addons/CourseLevel.php:31, includes/addons/CourseMaterials.php:32, includes/addons/CourseRating.php:32, includes/addons/CourseRequirements.php:32, includes/addons/CourseTags.php:30, includes/addons/CourseTargetAudience.php:32, includes/addons/CourseTitle.php:58, includes/addons/CourseTotalEnrolled.php:33, includes/addons/CourseWishlist.php:58
 msgid "General Settings"
 msgstr ""
 
@@ -458,7 +471,7 @@ msgstr ""
 msgid "Author Typography"
 msgstr ""
 
-#: includes/addons/BundleOverview.php:52, includes/addons/CourseEnrolmentBox.php:40, includes/addons/CourseEnrolmentBox.php:1001, includes/addons/CoursePurchase.php:39, includes/addons/CoursePurchase.php:1654
+#: includes/addons/BundleOverview.php:52, includes/addons/BundleOverview.php:81, includes/addons/CourseEnrolmentBox.php:40, includes/addons/CourseEnrolmentBox.php:69, includes/addons/CourseEnrolmentBox.php:1001, includes/addons/CoursePurchase.php:39, includes/addons/CoursePurchase.php:67, includes/addons/CoursePurchase.php:1654
 msgid "Enrolment Box"
 msgstr ""
 
@@ -476,6 +489,10 @@ msgstr ""
 
 #: includes/addons/BundleOverview.php:78, includes/addons/CourseEnrolmentBox.php:66, includes/addons/CoursePurchase.php:64
 msgid "Select Mode"
+msgstr ""
+
+#: includes/addons/BundleOverview.php:82, includes/addons/CourseEnrolmentBox.php:70, includes/addons/CoursePurchase.php:68
+msgid "Enrolled Box"
 msgstr ""
 
 #: includes/addons/BundleOverview.php:103
@@ -542,6 +559,10 @@ msgstr ""
 msgid "Box Shadow"
 msgstr ""
 
+#: includes/addons/BundleThumbnail.php:188
+msgid "SAVE"
+msgstr ""
+
 #: includes/addons/CourseAbout.php:43, includes/addons/CourseContent.php:98, includes/addons/CourseContent.php:108
 msgid "About Course"
 msgstr ""
@@ -560,6 +581,18 @@ msgstr ""
 
 #: includes/addons/CourseAuthor.php:66, includes/addons/CourseInstructors.php:123
 msgid "Link"
+msgstr ""
+
+#: includes/addons/CourseAuthor.php:69
+msgid "None"
+msgstr ""
+
+#: includes/addons/CourseAuthor.php:70, includes/addons/CourseInstructors.php:127
+msgid "New Window"
+msgstr ""
+
+#: includes/addons/CourseAuthor.php:71, includes/addons/CourseInstructors.php:128
+msgid "Same Window"
 msgstr ""
 
 #: includes/addons/CourseAuthor.php:95, includes/addons/CourseCarousel.php:921, includes/addons/CourseList.php:1054
@@ -710,12 +743,20 @@ msgstr ""
 msgid "Limit"
 msgstr ""
 
+#: includes/addons/CourseCarousel.php:380
+msgid "Carousel Settings"
+msgstr ""
+
 #: includes/addons/CourseCarousel.php:388, includes/addons/CourseCarousel.php:1717
 msgid "Arrows"
 msgstr ""
 
 #: includes/addons/CourseCarousel.php:400, includes/addons/CourseCarousel.php:2052
 msgid "Dots"
+msgstr ""
+
+#: includes/addons/CourseCarousel.php:412
+msgid "Transition Duration"
 msgstr ""
 
 #: includes/addons/CourseCarousel.php:421
@@ -728,6 +769,10 @@ msgstr ""
 
 #: includes/addons/CourseCarousel.php:445
 msgid "Auto Play"
+msgstr ""
+
+#: includes/addons/CourseCarousel.php:457
+msgid "Auto Play Speed"
 msgstr ""
 
 #: includes/addons/CourseCarousel.php:466
@@ -866,7 +911,7 @@ msgstr ""
 msgid "Reviews"
 msgstr ""
 
-#: includes/addons/CourseContent.php:264, includes/addons/CourseReviews.php:54
+#: includes/addons/CourseContent.php:264, includes/addons/CourseReviews.php:54, templates/course/reviews.php:44
 msgid "Student Ratings & Reviews"
 msgstr ""
 
@@ -1002,7 +1047,7 @@ msgstr ""
 msgid "Type your label here"
 msgstr ""
 
-#: includes/addons/CourseDuration.php:127, includes/addons/CourseLastUpdate.php:126, includes/addons/CourseLevel.php:127, includes/addons/CourseMaterials.php:269, includes/addons/CourseRequirements.php:270, includes/addons/CourseTargetAudience.php:272, includes/addons/CourseTotalEnrolled.php:129
+#: includes/addons/CourseDuration.php:127, includes/addons/CourseLastUpdate.php:126, includes/addons/CourseLevel.php:127, includes/addons/CourseMaterials.php:269, includes/addons/CourseRequirements.php:270, includes/addons/CourseTargetAudience.php:272, includes/addons/CourseTotalEnrolled.php:129, includes/addons/CourseWishlist.php:88
 msgid "Text"
 msgstr ""
 
@@ -1206,11 +1251,11 @@ msgstr ""
 msgid "Material Includes"
 msgstr ""
 
-#: includes/addons/CourseMaterials.php:120, includes/addons/CourseRequirements.php:119, includes/addons/CourseSocialShare.php:477, includes/addons/CourseTags.php:58, includes/addons/CourseTargetAudience.php:121
+#: includes/addons/CourseMaterials.php:120, includes/addons/CourseRequirements.php:119, includes/addons/CourseSocialShare.php:103, includes/addons/CourseSocialShare.php:477, includes/addons/CourseTags.php:58, includes/addons/CourseTargetAudience.php:121
 msgid "Section Title"
 msgstr ""
 
-#: includes/addons/CourseMaterials.php:230, includes/addons/CourseRequirements.php:230, includes/addons/CourseTargetAudience.php:233
+#: includes/addons/CourseMaterials.php:230, includes/addons/CourseRequirements.php:230, includes/addons/CourseSocialShare.php:43, includes/addons/CourseTargetAudience.php:233
 msgid "Icon"
 msgstr ""
 
@@ -1231,7 +1276,7 @@ msgctxt "course price"
 msgid "Free"
 msgstr ""
 
-#: includes/addons/CoursePurchase.php:119, includes/addons/CourseStatus.php:53
+#: includes/addons/CoursePurchase.php:109, includes/addons/CoursePurchase.php:119, includes/addons/CourseStatus.php:43, includes/addons/CourseStatus.php:53
 msgid "Course Progress"
 msgstr ""
 
@@ -1295,6 +1340,18 @@ msgstr ""
 msgid "Share Popup"
 msgstr ""
 
+#: includes/addons/CourseSocialShare.php:105
+msgid "Share Course"
+msgstr ""
+
+#: includes/addons/CourseSocialShare.php:113, includes/addons/CourseSocialShare.php:488
+msgid "Share Title"
+msgstr ""
+
+#: includes/addons/CourseSocialShare.php:115
+msgid "Share on social media"
+msgstr ""
+
 #: includes/addons/CourseSocialShare.php:123
 msgid "Icon Shape"
 msgstr ""
@@ -1308,7 +1365,7 @@ msgid "Square"
 msgstr ""
 
 #: includes/addons/CourseSocialShare.php:128
-msgid "circle"
+msgid "Circle"
 msgstr ""
 
 #: includes/addons/CourseSocialShare.php:144, includes/addons/CourseWishlist.php:64
@@ -1333,10 +1390,6 @@ msgstr ""
 
 #: includes/addons/CourseSocialShare.php:469
 msgid "Popup"
-msgstr ""
-
-#: includes/addons/CourseSocialShare.php:488
-msgid "Share Title"
 msgstr ""
 
 #: includes/addons/CourseSocialShare.php:499
@@ -1415,6 +1468,14 @@ msgstr ""
 msgid "Text color"
 msgstr ""
 
+#: includes/addons/CourseWishlist.php:226, templates/course/carousel/parts/wishlist.php:15, templates/course/list/parts/wishlist.php:15
+msgid "Remove from wishlist"
+msgstr ""
+
+#: includes/addons/CourseWishlist.php:226, templates/course/carousel/parts/wishlist.php:16, templates/course/list/parts/wishlist.php:16
+msgid "Add to wishlist"
+msgstr ""
+
 #: templates/course/about.php:117, templates/course/benefits.php:36, templates/course/requirements.php:32, templates/course/tags.php:16
 msgid "Please add data from the course editor"
 msgstr ""
@@ -1471,16 +1532,20 @@ msgstr ""
 msgid "Level"
 msgstr ""
 
-#: templates/course/enrollment-editor.php:180, templates/course/enrollment.php:228, templates/course/purchase-editor.php:190, templates/course/purchase.php:263
+#: templates/course/enrollment-editor.php:184, templates/course/enrollment.php:232, templates/course/purchase-editor.php:190, templates/course/purchase.php:263
 msgid "Free"
 msgstr ""
 
-#: templates/course/enrollment-editor.php:190, templates/course/enrollment.php:238, templates/course/purchase-editor.php:200, templates/course/purchase.php:273
+#: templates/course/enrollment-editor.php:194, templates/course/enrollment.php:242, templates/course/purchase-editor.php:200, templates/course/purchase.php:273
 msgid "Enroll now"
 msgstr ""
 
-#: templates/course/enrollment-editor.php:196, templates/course/enrollment.php:244, templates/course/purchase-editor.php:206, templates/course/purchase.php:279
+#: templates/course/enrollment-editor.php:200, templates/course/enrollment.php:248, templates/course/purchase-editor.php:206, templates/course/purchase.php:279
 msgid "Free access this course"
+msgstr ""
+
+#: templates/course/enrollment-editor.php:173, templates/course/enrollment.php:222
+msgid "%s template not found"
 msgstr ""
 
 #: templates/course/enrollment-editor.php:157, templates/course/enrollment.php:206, templates/course/purchase-editor.php:174, templates/course/purchase.php:247
@@ -1534,7 +1599,7 @@ msgid_plural "%1$s (%2$s Ratings)"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: %d: complete percent value.
+#. translators: %d: total number of ratings.
 #: templates/course/reviews.php:70
 msgid "Total %d Rating"
 msgid_plural "Total %d Ratings"
@@ -1574,6 +1639,18 @@ msgstr ""
 
 #: templates/course/share.php:44
 msgid "Share"
+msgstr ""
+
+#: templates/course/share.php:54
+msgid "Close"
+msgstr ""
+
+#: templates/course/share.php:67
+msgid "Course Link"
+msgstr ""
+
+#: templates/course/share.php:68
+msgid "Copy link"
 msgstr ""
 
 #: templates/course/carousel/parts/info.php:22, templates/course/list/parts/info.php:22
