@@ -15,7 +15,7 @@ use Tutor\Ecommerce\CartController;
 use TutorPro\Subscription\Models\PlanModel;
 use TutorPro\Subscription\Subscription;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.
 }
 
@@ -106,11 +106,12 @@ class Hooks
         return $show;
     }
 
-    private function if_spotlight_mode_for_learning_page_enabled(){
+    private function if_spotlight_mode_for_learning_page_enabled()
+    {
         global $wp_query;
-        if($wp_query->is_single && ! empty( $wp_query->query_vars['post_type'] ) &&  in_array( $wp_query->query_vars['post_type'], ['lesson', 'tutor_quiz', 'tutor_assignments', 'tutor-google-meet', 'tutor_zoom_meeting'])  ) {
-            $enable_spotlight_mode = tutor_utils()->get_option( 'enable_spotlight_mode' );
-            if ( $enable_spotlight_mode ) {
+        if ($wp_query->is_single && !empty($wp_query->query_vars['post_type']) && in_array($wp_query->query_vars['post_type'], ['lesson', 'tutor_quiz', 'tutor_assignments', 'tutor-google-meet', 'tutor_zoom_meeting'])) {
+            $enable_spotlight_mode = tutor_utils()->get_option('enable_spotlight_mode');
+            if ($enable_spotlight_mode) {
                 return true;
             }
         }
@@ -122,28 +123,28 @@ class Hooks
     {
         if ($old_page_data['post_type'] === 'page') {
             $page_slug = $old_page_data['post_name'];
-            if(in_array($page_slug, ['instructor-registration', 'student-registration'])){
+            if (in_array($page_slug, ['instructor-registration', 'student-registration'])) {
                 return false;
             }
-            if($page_slug === 'cart' && get_post(CartController::get_page_id())){
+            if ($page_slug === 'cart' && get_post(CartController::get_page_id())) {
                 return false;
             }
-            if($page_slug === 'checkout' && get_post(CheckoutController::get_page_id())){
+            if ($page_slug === 'checkout' && get_post(CheckoutController::get_page_id())) {
                 return false;
             }
 
             $dashboard_page_id = (int) tutor_utils()->dashboard_page_id();
-            if($page_slug === 'dashboard' && get_post($dashboard_page_id)){
+            if ($page_slug === 'dashboard' && get_post($dashboard_page_id)) {
                 return false;
             }
 
             $certificate_page_id = (int) tutor_utils()->get_option('tutor_certificate_page');
-            if($page_slug === 'tutor-certificate' && get_post($certificate_page_id)){
+            if ($page_slug === 'tutor-certificate' && get_post($certificate_page_id)) {
                 return false;
             }
 
             $membership_page_id = (int) tutor_utils()->get_option('membership_pricing_page_id');
-            if($page_slug === 'membership-pricing' && get_post($membership_page_id)){
+            if ($page_slug === 'membership-pricing' && get_post($membership_page_id)) {
                 return false;
             }
         }
@@ -156,20 +157,20 @@ class Hooks
         // Clear Tutor LMS Cache after importing a page
         if ($old_page_data['post_type'] === 'page') {
             $page_slug = $old_page_data['post_name'];
-            if($page_slug === 'cart'){
-                tutor_utils()->update_option( CartController::PAGE_ID_OPTION_NAME, $new_page_id );
+            if ($page_slug === 'cart') {
+                tutor_utils()->update_option(CartController::PAGE_ID_OPTION_NAME, $new_page_id);
             }
-            if($page_slug === 'checkout'){
-                tutor_utils()->update_option( CheckoutController::PAGE_ID_OPTION_NAME, $new_page_id );
+            if ($page_slug === 'checkout') {
+                tutor_utils()->update_option(CheckoutController::PAGE_ID_OPTION_NAME, $new_page_id);
             }
-            if($page_slug === 'dashboard'){
-                tutor_utils()->update_option( 'tutor_dashboard_page_id', $new_page_id );
+            if ($page_slug === 'dashboard') {
+                tutor_utils()->update_option('tutor_dashboard_page_id', $new_page_id);
             }
-            if($page_slug === 'tutor-certificate'){
-                tutor_utils()->update_option( 'tutor_certificate_page', $new_page_id );
+            if ($page_slug === 'tutor-certificate') {
+                tutor_utils()->update_option('tutor_certificate_page', $new_page_id);
             }
-            if($page_slug === 'membership-pricing'){
-                tutor_utils()->update_option( 'membership_pricing_page_id', $new_page_id );
+            if ($page_slug === 'membership-pricing') {
+                tutor_utils()->update_option('membership_pricing_page_id', $new_page_id);
             }
         }
     }
@@ -215,8 +216,8 @@ class Hooks
             }
 
             if (isset($collection_data['elementContentType']) && $collection_data['elementContentType'] === 'anchor') {
-                $plan_model         = new PlanModel();
-                $active_membership_plans     = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
+                $plan_model = new PlanModel();
+                $active_membership_plans = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
 
                 if (count($active_membership_plans) > 0) {
                     $fields['typeValues']['anchor'][] = ['title' => 'Membership', 'value' => 'membership-anchor'];
@@ -250,10 +251,10 @@ class Hooks
         return $fields;
     }
 
-  public function modify_external_collection_options($options, $args)
+    public function modify_external_collection_options($options, $args)
     {
         $this_options = [];
-        $type           = $args['type'];
+        $type = $args['type'];
         $collectionType = $args['collectionType'];
 
 
@@ -264,11 +265,11 @@ class Hooks
         ];
 
         $courses_group = [
-            'title'               => 'Course',
-            'value'               => 'TUTOR_LMS_COURSES',
-            'inherit'             => true,
+            'title' => 'Course',
+            'value' => 'TUTOR_LMS_COURSES',
+            'inherit' => true,
             'default_select_type' => "TUTOR_LMS-topics",
-            'group'               => [
+            'group' => [
                 ['title' => 'Curriculum', 'value' => "TUTOR_LMS-topics", 'itemType' => 'post'],
                 ['title' => 'Reviews', 'value' => "TUTOR_LMS-tutor_course_rating", 'itemType' => 'comment'],
                 ['title' => 'Q & A', 'value' => "TUTOR_LMS-tutor_q_and_a", 'itemType' => 'comment'],
@@ -282,11 +283,11 @@ class Hooks
         ];
 
         $curriculum_group = [
-            'title'               => 'Curriculum',
-            'value'               => 'TUTOR_LMS_CURRICULUM',
-            'inherit'             => true,
+            'title' => 'Curriculum',
+            'value' => 'TUTOR_LMS_CURRICULUM',
+            'inherit' => true,
             'default_select_type' => "TUTOR_LMS-materials",
-            'group'               => [
+            'group' => [
                 ['title' => 'Materials', 'value' => "TUTOR_LMS-materials", 'itemType' => 'material'],
             ],
         ];
@@ -302,11 +303,11 @@ class Hooks
         // ];
 
         $membership_group = [
-            'title'               => 'Membership',
-            'value'               => 'TUTOR_LMS_MEMBERSHIP',
-            'inherit'             => true,
+            'title' => 'Membership',
+            'value' => 'TUTOR_LMS_MEMBERSHIP',
+            'inherit' => true,
             'default_select_type' => "TUTOR_LMS-membership-plans",
-            'group'               => [
+            'group' => [
                 ['title' => 'Plans', 'value' => "TUTOR_LMS-membership-plans", 'itemType' => 'membership-plan'],
                 ['title' => 'Features', 'value' => "TUTOR_LMS-membership-features", 'itemType' => 'membership-feature'],
             ],
@@ -350,17 +351,17 @@ class Hooks
 
     public function modify_rating_comment_data($value)
     {
-        $moderation                = tutor_utils()->get_option('enable_course_review_moderation', false, true, true);
-        $value['comment_agent']    = 'TutorLMSPlugin';
-        $value['comment_type']     = 'tutor_course_rating';
+        $moderation = tutor_utils()->get_option('enable_course_review_moderation', false, true, true);
+        $value['comment_agent'] = 'TutorLMSPlugin';
+        $value['comment_type'] = 'tutor_course_rating';
         $value['comment_approved'] = $moderation ? 'hold' : 'approved';
         return $value;
     }
 
     public function modify_qna_comment_data($value)
     {
-        $value['comment_agent']    = 'TutorLMSPlugin';
-        $value['comment_type']     = 'tutor_q_and_a';
+        $value['comment_agent'] = 'TutorLMSPlugin';
+        $value['comment_type'] = 'tutor_q_and_a';
         $value['comment_approved'] = 'approved';
         return $value;
     }
@@ -368,9 +369,9 @@ class Hooks
     public function rating_comment_added($value)
     {
         $comment_ID = $value['comment_ID'];
-        $form_data  = $value['form_data'];
-        $rating     = isset($form_data['rating']) ? sanitize_text_field($form_data['rating']) : 0;
-        if (! $comment_ID) {
+        $form_data = $value['form_data'];
+        $rating = isset($form_data['rating']) ? sanitize_text_field($form_data['rating']) : 0;
+        if (!$comment_ID) {
             return;
         }
 
@@ -389,7 +390,7 @@ class Hooks
                 ['meta_value' => $rating],
                 [
                     'comment_id' => $comment_ID,
-                    'meta_key'   => 'tutor_rating',
+                    'meta_key' => 'tutor_rating',
                 ]
             );
         } else {
@@ -397,7 +398,7 @@ class Hooks
                 $wpdb->commentmeta,
                 [
                     'comment_id' => $comment_ID,
-                    'meta_key'   => 'tutor_rating',
+                    'meta_key' => 'tutor_rating',
                     'meta_value' => $rating,
                 ]
             );
@@ -407,9 +408,9 @@ class Hooks
 
     public function qna_comment_added($value)
     {
-        $form_data      = $value['form_data'];
+        $form_data = $value['form_data'];
         $comment_parent = isset($form_data['comment_parent']) ? sanitize_text_field($form_data['comment_parent']) : 0;
-        if (! $comment_parent) {
+        if (!$comment_parent) {
             return;
         }
 
@@ -425,7 +426,7 @@ class Hooks
         );
 
         $asker_id = $value['user_id'];
-        $self     = $asker_id == $parent_q_author_id;
+        $self = $asker_id == $parent_q_author_id;
         update_comment_meta($parent_q_author_id, 'tutor_qna_read' . ($self ? '' : '_' . $asker_id), 0);
     }
 
@@ -445,47 +446,48 @@ class Hooks
             if ($collectionType === 'post') {
                 if ($args['name'] === 'TUTOR_LMS-topics') {
                     $args['post_parent'] = $context['id'];
-                    $args['inherit']     = true;
+                    $args['inherit'] = true;
                 }
             }
         }
         if ($args['name'] === 'TUTOR_LMS-topics') {
-            $args['name']          = 'topics';
-            $args['item_per_page'] = -1;
+            $args['name'] = 'topics';
+            // $args['item_per_page'] = -1;
+            $args['item_per_page'] = $this->get_item_count_from_payload(-1);
             // $obj                   = HelperFunctions::get_posts($args);
             // $obj['itemType']       = 'post';
             // return $obj;
             return [
-                'data'       => tutor_utils()->get_topics($args['post_parent'])->posts,
+                'data' => tutor_utils()->get_topics($args['post_parent'], ['posts_per_page' => $this->get_item_count_from_payload(-1)])->posts,
                 'pagination' => null,
-                'itemType'   => 'post',
+                'itemType' => 'post',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-tutor_course_rating') {
             $reviews = tutor_utils()->get_course_reviews($args['post_parent'], 0, 100, false, ['approved'], get_current_user_id());
             $reviews = $this->add_author_image_to_data($reviews);
             return [
-                'data'       => $reviews,
+                'data' => $reviews,
                 'pagination' => [],
-                'itemType'   => 'comment',
+                'itemType' => 'comment',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-materials') {
-            $topic_contents    = tutor_utils()->get_course_contents_by_topic($args['post_parent'], -1);
-            $obj['data']       = $topic_contents->posts;
+            $topic_contents = tutor_utils()->get_course_contents_by_topic($args['post_parent'], $this->get_item_count_from_payload(-1));
+            $obj['data'] = $topic_contents->posts;
             $obj['pagination'] = [];
-            $obj['itemType']   = 'post';
+            $obj['itemType'] = 'post';
             return $obj;
         } elseif ($args['name'] === 'TUTOR_LMS-tutor_q_and_a') {
             if ($args['post_parent'] == 0) {
                 return [
-                    'data'       => [],
+                    'data' => [],
                     'pagination' => [],
-                    'itemType'   => 'comment',
+                    'itemType' => 'comment',
                 ];
             }
 
             if (isset($args['context']) && isset($args['context']['comment_ID'])) {
-                $q_id            = $args['context']['comment_ID'];
-                $answer          = tutor_utils()->get_qa_answer_by_question($q_id);
+                $q_id = $args['context']['comment_ID'];
+                $answer = tutor_utils()->get_qa_answer_by_question($q_id);
                 $filteredAnswers = array_values(
                     array_filter(
                         $answer,
@@ -497,88 +499,89 @@ class Hooks
                 $filteredAnswers = $this->add_author_image_to_data($filteredAnswers);
                 $filteredAnswers = $this->add_qna_reply_flag($filteredAnswers);
                 return [
-                    'data'       => $filteredAnswers,
+                    'data' => $filteredAnswers,
                     'pagination' => [],
-                    'itemType'   => 'comment',
+                    'itemType' => 'comment',
                 ];
             }
 
             $questions = tutor_utils()->get_qa_questions(0, 100, '', null, null, null, null, false, ['course_id' => $args['post_parent']]);
             $questions = $this->add_author_image_to_data($questions);
             return [
-                'data'       => $questions,
+                'data' => $questions,
                 'pagination' => [],
-                'itemType'   => 'comment',
+                'itemType' => 'comment',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-announcements') {
             $announcements = tutor_utils()->get_announcements($args['post_parent']);
             return [
-                'data'       => $announcements,
+                'data' => $announcements,
                 'pagination' => [],
-                'itemType'   => 'announcement',
+                'itemType' => 'announcement',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-resources') {
             $resources = tutor_utils()->get_attachments($args['post_parent']);
             return [
-                'data'       => $resources,
+                'data' => $resources,
                 'pagination' => [],
-                'itemType'   => 'resources',
+                'itemType' => 'resources',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-instructors') {
             $instructors = tutor_utils()->get_instructors_by_course($args['post_parent']);
             $instructors = array_map(fn($user) => (array) array_merge((array) $user, [
-                'user_url'      => get_author_posts_url($user->ID),
+                'user_url' => get_author_posts_url($user->ID),
                 'profile_image' => get_avatar_url($user->ID),
             ]), $instructors);
 
             return [
-                'data'       => $instructors,
+                'data' => $instructors,
                 'pagination' => [],
-                'itemType'   => 'user',
+                'itemType' => 'user',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-cart') {
-            $cart       = new CartController();
+            $cart = new CartController();
             $cart_items = $cart->get_cart_items();
-            $courses    = isset($cart_items['courses'], $cart_items['courses']['results']) ? $cart_items['courses']['results'] : [];
+            $courses = isset($cart_items['courses'], $cart_items['courses']['results']) ? $cart_items['courses']['results'] : [];
             return [
-                'data'       => $courses,
+                'data' => $courses,
                 'pagination' => null,
-                'itemType'   => 'post',
+                'itemType' => 'post',
             ];
         } else if ($args['name'] === 'TUTOR_LMS-subscriptions') {
             if (tutor()->has_pro && Subscription::is_enabled()) {
                 $plan_model = new PlanModel();
                 $items = $plan_model->get_subscription_plans($args['post_parent'], PlanModel::STATUS_ACTIVE); // get all active subscription plans
                 return [
-                    'data'       => $items,
+                    'data' => $items,
                     'pagination' => null,
-                    'itemType'   => 'TUTOR_LMS-subscriptions',
+                    'itemType' => 'TUTOR_LMS-subscriptions',
                 ];
             }
         } else {
             return [
-                'data'       => [],
+                'data' => [],
                 'pagination' => [],
-                'itemType'   => false,
+                'itemType' => false,
             ];
         }
 
         return $value;
     }
 
+
     public function kirki_collection_TUTOR_LMS_CURRICULUM($value, $args)
     {
         if ($args['name'] === 'TUTOR_LMS-materials' && isset($args['post_parent'])) {
-            $topic_contents    = tutor_utils()->get_course_contents_by_topic($args['post_parent'], -1);
-            $obj['data']       = $topic_contents->posts;
+            $topic_contents = tutor_utils()->get_course_contents_by_topic($args['post_parent'], $this->get_item_count_from_payload(-1));
+            $obj['data'] = $topic_contents->posts;
             $obj['pagination'] = [];
-            $obj['itemType']   = 'post';
+            $obj['itemType'] = 'post';
             return $obj;
         } else {
             return [
-                'data'       => [],
+                'data' => [],
                 'pagination' => [],
-                'itemType'   => false,
+                'itemType' => false,
             ];
         }
 
@@ -588,13 +591,13 @@ class Hooks
     public function kirki_collection_TUTOR_LMS_MEMBERSHIP($value, $args)
     {
         if ($args['name'] === 'TUTOR_LMS-membership-plans') {
-            $plan_model         = new PlanModel();
-            $active_membership_plans     = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
+            $plan_model = new PlanModel();
+            $active_membership_plans = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
 
             return [
-                'data'       => $active_membership_plans,
+                'data' => $active_membership_plans,
                 'pagination' => null,
-                'itemType'   => 'membership-plan',
+                'itemType' => 'membership-plan',
             ];
         } elseif ($args['name'] === 'TUTOR_LMS-membership-features' && isset($args['post_parent'])) {
             $plan_id = $args['post_parent'];
@@ -606,7 +609,7 @@ class Hooks
             }
 
             $plan_model = new PlanModel();
-            $active_membership_plans     = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
+            $active_membership_plans = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
 
             $plan_details = null;
             foreach ($active_membership_plans as $plan) {
@@ -616,11 +619,11 @@ class Hooks
                 }
             }
 
-            if (! $plan_details) {
+            if (!$plan_details) {
                 return [
-                    'data'       => [],
+                    'data' => [],
                     'pagination' => [],
-                    'itemType'   => false,
+                    'itemType' => false,
                 ];
             }
 
@@ -628,15 +631,15 @@ class Hooks
 
 
             return [
-                'data'       => $features,
+                'data' => $features,
                 'pagination' => null,
-                'itemType'   => 'membership-feature',
+                'itemType' => 'membership-feature',
             ];
         } else {
             return [
-                'data'       => [],
+                'data' => [],
                 'pagination' => [],
-                'itemType'   => false,
+                'itemType' => false,
             ];
         }
 
@@ -776,7 +779,7 @@ class Hooks
                 }
 
                 $plan_model = new PlanModel();
-                $active_membership_plans    = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
+                $active_membership_plans = $plan_model->get_membership_plans(PlanModel::STATUS_ACTIVE);
 
                 foreach ($active_membership_plans as $plan) {
                     $features = json_decode($plan->description, true);
@@ -827,10 +830,10 @@ class Hooks
             }
         } elseif (isset($args['settings'])) {
             $settings = $args['settings'];
-            $options  = [];
+            $options = [];
             switch ($args['collectionProperties']['type']) {
                 case 'TUTOR_LMS-tutor_course_rating':
-                    $reviews            = tutor_utils()->get_course_reviews($args['collectionItem']['comment_ID'], 0, 100, false, ['approved'], get_current_user_id(), false);
+                    $reviews = tutor_utils()->get_course_reviews($args['collectionItem']['comment_ID'], 0, 100, false, ['approved'], get_current_user_id(), false);
                     $options['comment'] = count($reviews) > 0 ? $reviews[0] : [];
                     break;
                 case 'TUTOR_LMS-materials':
@@ -852,9 +855,9 @@ class Hooks
                     }
                     break;
                 case 'TUTOR_LMS-cart':
-                    $cart            = new CartController();
-                    $cart_items      = $cart->get_cart_items();
-                    $course_id       = $args['collectionItem']['ID'];
+                    $cart = new CartController();
+                    $cart_items = $cart->get_cart_items();
+                    $course_id = $args['collectionItem']['ID'];
                     $options['post'] = [];
 
                     if ($cart_items && isset($cart_items['courses']['results']) && is_array($cart_items['courses']['results'])) {
@@ -877,7 +880,7 @@ class Hooks
             }
 
             $is_instructor = false;
-            if (! $collectionItem && isset($args['templateEditContext']['collectionType'])) {
+            if (!$collectionItem && isset($args['templateEditContext']['collectionType'])) {
                 $is_instructor = $args['templateEditContext']['collectionType'] === 'user';
             } else if (
                 $collectionItem && $collectionItem['collectionType'] === 'users' ||
@@ -937,5 +940,18 @@ class Hooks
         }
 
         return $value;
+    }
+
+    private function get_item_count_from_payload($items)
+    {
+        if (
+            isset($_REQUEST['from'], $_REQUEST['type']) &&
+            $_REQUEST['from'] === 'kirki-editor' &&
+            $_REQUEST['type'] === 'collection'
+        ) {
+            return $items == -1 ? 2 : min($items, 2);
+        }
+
+        return $items;
     }
 }
