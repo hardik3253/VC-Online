@@ -556,8 +556,11 @@ class Admin_Site_Enhancements {
                     10,
                     2
                 );
+                // Remember the user that wp_logout() logs out, so the logout redirect that WordPress
+                // builds from wp_login_url() keeps the custom login slug. See visitor_knows_custom_login_slug().
+                add_action( 'wp_logout', [$change_login_url, 'remember_logged_out_user'], 0 );
                 // No need to modify logout_url or perform redirect on logout
-                // The customized login URL is already being returned after logout
+                // The customized login URL is already being returned after logout, via the hook above
                 // add_action( 'wp_logout', [ $change_login_url, 'redirect_to_custom_login_url_on_logout_success' ] );
                 // add_filter( 'logout_url', [ $change_login_url, 'customize_logout_url' ], 10, 2 );
             }
@@ -814,10 +817,9 @@ class Admin_Site_Enhancements {
                 );
             }
         }
-        // Disable REST API
         if ( array_key_exists( 'disable_rest_api', $options ) && $options['disable_rest_api'] ) {
+            $disable_rest_api = new ASENHA\Classes\Disable_REST_API();
             if ( version_compare( get_bloginfo( 'version' ), '4.7', '>=' ) ) {
-                $disable_rest_api = new ASENHA\Classes\Disable_REST_API();
                 add_filter( 'rest_authentication_errors', [$disable_rest_api, 'disable_rest_api'], 200 );
             } else {
                 // REST API 1.x

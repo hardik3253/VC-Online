@@ -2,8 +2,8 @@
 Contributors: techjewel, wpmanageninja, heera, adreastrian
 Tags: smtp, wp mail smtp, amazon ses, sendgrid, mailgun
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.4.5
+Tested up to: 7.2
+Stable tag: 2.5.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -11,7 +11,6 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Free WP Mail SMTP plugin. Fix WordPress email deliverability with Gmail, Amazon SES, SendGrid, Mailgun, Postmark, Cloudflare, Brevo or any SMTP.
 
 == Description ==
-
 ### WP Mail SMTP Plugin for Any Email Service Provider
 Are your WordPress emails not sending, landing in spam, or failing silently? FluentSMTP is a free **WordPress SMTP plugin** that fixes email deliverability by routing every `wp_mail()` call through the email service you choose: **Gmail, Google Workspace, Amazon SES, SendGrid, Mailgun, Cloudflare Email, toSend, Postmark, Brevo (Sendinblue), SparkPost, Netcore, Elastic Email, SMTP2GO, Outlook / Office 365, Zoho**, or any SMTP host.
 
@@ -76,6 +75,8 @@ FluentSMTP logs every email your WordPress site sends, so you can check at any t
 
 == 🎉 Amazon SES (Native API Connection) ==
 The Amazon SES connection sends your WordPress email through Amazon's low-cost, high-deliverability infrastructure, set up in a couple of minutes. It uses Amazon's current SES API and supports every SES region, including the EU Sovereign Cloud.
+
+For a least-privilege IAM policy, `ses:SendRawEmail` is required to send mail. The read-only actions `ses:ListIdentities` and `ses:GetSendQuota` are optional: they enable verified-identity discovery and dashboard quota diagnostics, but are not required for delivery.
 
 The SES client reuses its cURL connection across sends, so a burst of emails does not pay for a new handshake each time.
 
@@ -153,7 +154,6 @@ You can set the following options:
 Read the <a href="https://fluentsmtp.com/docs/set-up-fluent-smtp-with-any-host-or-mailer/">SMTP connection documentation</a>
 
 == 🚀 A Fast, Modern Admin 🚀 ==
-
 * Built with Vue 3 as a single-page application, with a light and a dark theme.
 * A lean interface that needs no learning curve.
 * A dashboard with charts and stats showing how your email is doing.
@@ -251,8 +251,14 @@ If you like this plugin, then consider checking out our other plugins:
 * [Ninja Charts – Best WP Charts Plugin for WordPress](https://wordpress.org/plugins/ninja-charts/)
 * [Paymattic – Simple Payment Donations & Subscriptions Plugin](https://wordpress.org/plugins/wp-payment-form/)
 
-== Installation ==
+== External services ==
+FluentSMTP connects to outside services only for features you use:
 
+* **Your email service.** Each email is sent to the provider you connect (for example Amazon SES, Gmail, Microsoft 365, SendGrid, Mailgun, Postmark, Brevo, SparkPost, Netcore, Elastic Email, SMTP2GO, Cloudflare or toSend), with its recipients, content and attachments. Gmail and Microsoft 365 connections also renew their sign-in token once a day. The provider's own terms and privacy policy apply.
+* **fluentsmtp.com.** The built-in documentation loads from fluentsmtp.com when you open it (cached for 6 hours). It is also used when you turn these on: the Gmail / Google Workspace sign-in redirects through fluentsmtp.com/gapi/; Telegram failure alerts are relayed through fluentsmtp.com, with the provider name and error message; connecting the Slack bot registers your site there; and the optional newsletter signup sends your name and email. [Terms](https://fluentsmtp.com/terms-and-conditions/), [Privacy Policy](https://fluentsmtp.com/privacy-policy/).
+* **Discord, Slack and Pushover.** Failure alerts go straight to the webhook or account you add.
+
+== Installation ==
 1. Install FluentSMTP either via the WordPress.org plugin repository or by uploading the files to your server.
 2. Activate FluentSMTP.
 3. Go to Settings -> FluentSMTP in the WordPress admin.
@@ -339,15 +345,21 @@ Please <a href="https://wpmanageninja.com/support-tickets/">submit an issue in o
 We use Patchstack to manage security reports. <a href="https://patchstack.com/database/vdp/fluent-smtp">Please report it on our Patchstack page</a>.
 
 == Screenshots ==
-1. FluentSMTP Dashboard
-2. Setting up a connection
-3. Settings Overview
-4. Sending a test email
-5. Email Logs
-6. View Email from Log
-
+1. Dashboard: sent and failed emails, sending stats, and your busiest hours at a glance
+2. Add a connection: pick any SMTP server or one of the built-in email services
+3. Settings: all your email connections, email logging and delivery settings in one place
+4. Send a test email from any connection in seconds
+5. Email logs: search every email, spot failures, and resend or retry with one click
+6. Email details: preview the message and check how it was delivered
 
 == Changelog ==
+
+= 2.5.0 (Date: Dec 07, 2026) =
+- Redesigned the connection form, with a sidebar of setup steps for every email service
+- Moved Elastic Email to its v4 API, and added the SparkPost EU region and the remaining Amazon SES regions
+- Added custom headers on Brevo and SMTP2GO, inline images on toSend, Brevo and Elastic Email, and the SMTP server's reason for a failed send
+- Improved security: the Elastic Email and toSend API keys are sent in a header, not the URL
+- Fixed errors on Netcore and on non-UTF-8 email with Elastic Email, non-ASCII text lost on resend, and other minor issues
 
 = 2.4.5 (Date: Nov 04, 2026) =
 - Added the SendGrid EU region and an API region choice for SMTP2GO

@@ -1459,7 +1459,9 @@
             $(this).attr('data-expanded','no');
          }
       });
+
       
+
       // Media frame handler for image selection / upload fields
       // Reference: https://plugins.trac.wordpress.org/browser/bm-custom-login/trunk/bm-custom-login.php
       function media_frame_init( selector, button_selector ) {
