@@ -785,10 +785,14 @@ class Header_Footer_Elementor {
 	/**
 	 * Prints the Header content.
 	 *
+	 * CSS is not inlined (`$with_css = false`): the template's cached post CSS file is already
+	 * enqueued by enqueue_scripts() and by Elementor's get_builder_content(). Inlining it made
+	 * Elementor regenerate the full stylesheet on every request.
+	 *
 	 * @return void
 	 */
 	public static function get_header_content() {
-		$header_content = self::$elementor_instance->frontend->get_builder_content_for_display( get_hfe_header_id(), true );
+		$header_content = self::$elementor_instance->frontend->get_builder_content_for_display( get_hfe_header_id(), false );
 		echo $header_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
 	}
 
@@ -799,7 +803,7 @@ class Header_Footer_Elementor {
 	 */
 	public static function get_footer_content() {
 		echo "<div class='footer-width-fixer'>";
-		echo self::$elementor_instance->frontend->get_builder_content_for_display( get_hfe_footer_id(), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
+		echo self::$elementor_instance->frontend->get_builder_content_for_display( get_hfe_footer_id(), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
 		echo '</div>';
 	}
 
@@ -810,7 +814,7 @@ class Header_Footer_Elementor {
 	 */
 	public static function get_before_footer_content() {
 		echo "<div class='footer-width-fixer'>";
-		echo self::$elementor_instance->frontend->get_builder_content_for_display( hfe_get_before_footer_id(), true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
+		echo self::$elementor_instance->frontend->get_builder_content_for_display( hfe_get_before_footer_id(), false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
 		echo '</div>';
 	}
 

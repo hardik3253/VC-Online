@@ -1558,6 +1558,17 @@ class Navigation_Menu extends Common_Widget {
 			]
 		);
 
+		$this->add_control(
+			'toggle_border_color',
+			[
+				'label'     => __( 'Border Color', 'header-footer-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .hfe-nav-menu-icon' => 'border-color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -1587,6 +1598,17 @@ class Navigation_Menu extends Common_Widget {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .hfe-nav-menu-icon:hover' => 'background-color: {{VALUE}}; padding: 0.35em;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'toggle_hover_border_color',
+			[
+				'label'     => __( 'Border Color', 'header-footer-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .hfe-nav-menu-icon:hover' => 'border-color: {{VALUE}};',
 				],
 			]
 		);

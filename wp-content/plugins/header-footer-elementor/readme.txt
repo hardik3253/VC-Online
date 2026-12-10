@@ -2,9 +2,9 @@
 Contributors: brainstormforce
 Tags: elementor, elementor addons, elementor widgets, elementor templates, header footer builder
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.9.8
+Stable tag: 2.9.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -353,6 +353,15 @@ You can report the issue through our [Bug Bounty Program](https://brainstormforc
 ---
 
 == Changelog ==
+= 2.9.9 =
+- New: Nav Menu - Added Border Color options for the menu toggle and close icon, with separate normal and hover colors, so the border no longer disappears when the hover color matches the background.
+- Improvement: WordPress 7.2 compatibility.
+- Fix: Security - A security vulnerability in UAE has been identified and patched. We recommend updating to 2.9.9 immediately. Props to Mahesa Fitra Ferdinand for responsibly disclosing this to our team.
+- Fix: Compatibility - Elementor Pro widget styles now load from the installed plugin's own folder, so sites where Elementor Pro features run from a differently named plugin folder no longer request missing stylesheet files.
+- Fix: Header & Footer Builder - Pages load faster because header, footer and before-footer styles are no longer rebuilt and printed inline on every visit. They now load only from Elementor's cached CSS file.
+- Fix: Nav Menu - The menu toggle icon now has equal spacing on all sides, removing the extra gap that appeared below the icon.
+- Fix: Reading Progress Bar - For logged-in users, a bar placed at the top now sits right below the admin bar on desktop, tablet and mobile instead of overlapping or hiding behind it.
+
 = 2.9.8 =
 - Fix: Nav Menu - A horizontal menu inside a Flexbox container row now shrinks with the row when the browser window is resized, instead of keeping its earlier width and running off the page until reload.
 - Fix: Header - On Hello Elementor and themes using the default compatibility method, the page no longer outputs a second copy of the page opening below the header, so site notices and tracking codes added after the opening body tag no longer appear twice.

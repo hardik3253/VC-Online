@@ -54,7 +54,10 @@ class HFE_Template_List_Handler implements HFE_Ability_Handler {
 			'description'         => __( 'Lists all HFE templates with their type, status, display conditions, and edit URLs.', 'header-footer-elementor' ),
 			'category'            => 'hfe-templates',
 			'permission_callback' => function () {
-				return current_user_can( 'edit_posts' );
+				// Template management is admin-only (all template write abilities
+				// require manage_options). Contributors must not read draft/trashed
+				// template metadata that wp-admin and core REST hide from them.
+				return current_user_can( 'manage_options' );
 			},
 			'input_schema'        => [
 				'type'       => 'object',
@@ -132,6 +135,11 @@ class HFE_Template_List_Handler implements HFE_Ability_Handler {
 		$templates = [];
 
 		foreach ( $posts as $post ) {
+			// Object-level authorization: skip templates the user cannot edit.
+			if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+				continue;
+			}
+
 			$templates[] = $this->build_template_data( $post->ID );
 		}
 

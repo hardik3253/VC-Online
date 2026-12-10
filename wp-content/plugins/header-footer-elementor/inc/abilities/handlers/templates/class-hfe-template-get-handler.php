@@ -54,7 +54,10 @@ class HFE_Template_Get_Handler implements HFE_Ability_Handler {
 			'description'         => __( 'Returns full details for a specific template including type, display rules, and shortcode.', 'header-footer-elementor' ),
 			'category'            => 'hfe-templates',
 			'permission_callback' => function () {
-				return current_user_can( 'edit_posts' );
+				// Template management is admin-only (all template write abilities
+				// require manage_options). Contributors must not read draft/trashed
+				// template metadata that wp-admin and core REST hide from them.
+				return current_user_can( 'manage_options' );
 			},
 			'input_schema'        => [
 				'type'       => 'object',
@@ -94,6 +97,16 @@ class HFE_Template_Get_Handler implements HFE_Ability_Handler {
 
 		if ( is_wp_error( $validation ) ) {
 			return $validation;
+		}
+
+		// Object-level authorization: never return a template the current user
+		// cannot edit, regardless of the ability-level capability.
+		if ( ! current_user_can( 'edit_post', $template_id ) ) {
+			return new WP_Error(
+				'hfe_forbidden',
+				__( 'You are not allowed to view this template.', 'header-footer-elementor' ),
+				[ 'status' => 403 ]
+			);
 		}
 
 		return $this->build_template_data( $template_id, true );

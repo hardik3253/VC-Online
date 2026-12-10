@@ -7,14 +7,14 @@
  * Author URI:  https://www.brainstormforce.com/
  * Text Domain: header-footer-elementor
  * Domain Path: /languages
- * Version: 2.9.8
+ * Version: 2.9.9
  * Elementor tested up to: 4.4
  * Elementor Pro tested up to: 4.4
  *
  * @package         header-footer-elementor
  */
 
-define( 'HFE_VER', '2.9.8' );
+define( 'HFE_VER', '2.9.9' );
 define( 'HFE_FILE', __FILE__ );
 define( 'HFE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HFE_URL', plugins_url( '/', __FILE__ ) );
@@ -131,21 +131,26 @@ function hfe_enqueue_font_awesome() {
 		);
 	}
 	if ( class_exists( '\ElementorPro\Plugin' ) ) {
+		// Use the active Pro plugin's own assets URL so installs in another folder (e.g. pro-elements) do not 404.
+		$hfe_pro_assets_url = defined( 'ELEMENTOR_PRO_ASSETS_URL' )
+			? ELEMENTOR_PRO_ASSETS_URL
+			: plugins_url( '/elementor-pro/assets/', 'elementor' );
+
 		wp_enqueue_style(
 			'hfe-widget-blockquote',
-			plugins_url( '/elementor-pro/assets/css/widget-blockquote.min.css', 'elementor' ),
+			$hfe_pro_assets_url . 'css/widget-blockquote.min.css',
 			[],
 			'3.25.0'
 		);
 		wp_enqueue_style(
 			'hfe-mega-menu',
-			plugins_url( '/elementor-pro/assets/css/widget-mega-menu.min.css', 'elementor' ),
+			$hfe_pro_assets_url . 'css/widget-mega-menu.min.css',
 			[],
 			'3.26.2'
 		);
 		wp_enqueue_style(
 			'hfe-nav-menu-widget',
-			plugins_url( '/elementor-pro/assets/css/widget-nav-menu.min.css', 'elementor' ),
+			$hfe_pro_assets_url . 'css/widget-nav-menu.min.css',
 			[],
 			'3.26.0'
 		);

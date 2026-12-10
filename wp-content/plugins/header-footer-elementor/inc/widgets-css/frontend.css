@@ -436,6 +436,7 @@ div.hfe-nav-menu,
 }
 
 .hfe-nav-menu-icon svg {
+    display: block;
     width: 25px;
     height: 25px;
     line-height: 25px;

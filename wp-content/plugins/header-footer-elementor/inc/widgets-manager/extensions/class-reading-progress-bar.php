@@ -57,6 +57,31 @@ class Reading_Progress_Bar {
         wp_enqueue_script( 'jquery' );
         $script = "!function($){'use strict';$(document).ready(function(){var bar=$('.hfe-reading-progress-bar');if(!bar.length)return;$(window).on('scroll',function(){var s=$(window).scrollTop(),d=$(document).height()-$(window).height(),p=d? s/d*100:0;bar.css('width',p+'%')});});}(jQuery);";
         wp_add_inline_script( 'jquery', $script );
+
+        if ( is_admin_bar_showing() ) {
+            $this->enqueue_admin_bar_offset_style();
+        }
+    }
+
+    /**
+     * Push the top-positioned bar below the WP admin bar.
+     *
+     * Uses margin-top (not top) so the kit "Offset Top" control, which sets
+     * `top`, still adds on top of it. Follows the admin bar height token
+     * (32px desktop, 46px at 782px and below). At 600px and below the admin
+     * bar is not fixed and scrolls away, so no offset is applied there.
+     *
+     * @since 2.9.9
+     * @return void
+     */
+    private function enqueue_admin_bar_offset_style() {
+        $css = '.hfe-reading-progress--top{margin-top:var(--wp-admin--admin-bar--height,32px);}'
+            . '@media screen and (max-width:782px){.hfe-reading-progress--top{margin-top:var(--wp-admin--admin-bar--height,46px);}}'
+            . '@media screen and (max-width:600px){.hfe-reading-progress--top{margin-top:0;}}';
+
+        wp_register_style( 'hfe-reading-progress', false, [], HFE_VER );
+        wp_enqueue_style( 'hfe-reading-progress' );
+        wp_add_inline_style( 'hfe-reading-progress', $css );
     }
 
     /**
@@ -104,14 +129,10 @@ class Reading_Progress_Bar {
         if ( $show_bar ) {
             $position = $this->get_elementor_settings( 'hfe_reading_progress_position' );
             $style_container = 'position:fixed;left:0;width:100%;z-index:99999;';
-            if ( 'top' === $position ) {
-                // Add margin-top if user is logged in to account for the admin bar
-                if ( is_admin_bar_showing() && $position === 'top' ) {
-                    $style_container .= 'margin-top:30px;';
-                }
-            }
+            // Admin bar offset for the top position is applied via CSS in enqueue_scripts().
+            $container_class = 'top' === $position ? 'hfe-reading-progress hfe-reading-progress--top' : 'hfe-reading-progress';
             $style_bar = 'width:0;';
-            $html = "<div class='hfe-reading-progress' style='{$style_container}'><div class='hfe-reading-progress-bar' style='{$style_bar}'></div></div>";
+            $html = "<div class='{$container_class}' style='{$style_container}'><div class='hfe-reading-progress-bar' style='{$style_bar}'></div></div>";
             echo wp_kses_post( $html );
         }
 
